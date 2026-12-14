@@ -34,6 +34,9 @@ if (!is_not_cran) {
 )
 
 # when DEBUG env var is present we use `--debug` build
+# used to replace @NOT_CRAN@: gates the development-only wrapper generation
+.not_cran <- ifelse(is_not_cran, "true", "false")
+
 .profile <- ifelse(is_debug, "", "--release")
 .clean_targets <- ifelse(is_debug, "", "$(TARGET_DIR)")
 
@@ -102,7 +105,8 @@ new_txt <- gsub("@CRAN_FLAGS@", .cran_flags, mv_txt) |>
   gsub("@CLEAN_TARGET@", .clean_targets, x = _) |>
   gsub("@LIBDIR@", .libdir, x = _) |>
   gsub("@TARGET@", .target, x = _) |>
-  gsub("@PANIC_EXPORTS@", .panic_exports, x = _)
+  gsub("@PANIC_EXPORTS@", .panic_exports, x = _) |>
+  gsub("@NOT_CRAN@", .not_cran, x = _)
 
 message("Writing `", mv_ofp, "`.")
 con <- file(mv_ofp, open = "wb")

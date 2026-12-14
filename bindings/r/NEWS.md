@@ -1,3 +1,12 @@
+# tsorder 0.1.1
+
+* Installation no longer regenerates `R/extendr-wrappers.R`: the step ran a
+  helper binary linked against libR, which failed to link or load on
+  machines where libR is not on the default library path (CRAN's
+  r-devel-linux-x86_64-fedora-clang and the M1mac additional checks), and
+  it wrote into the package sources. The wrappers ship pre-generated; the
+  step now runs in development builds only.
+
 # tsorder 0.1.0
 
 * New estimators: `jirak_order()` (Jirak's refitted q-hat(5), also as

@@ -1,33 +1,28 @@
-This is a new submission (first release of tsorder).
+This is a patch release (0.1.0 -> 0.1.1) fixing the installation failures
+reported on the CRAN check page (r-devel-linux-x86_64-fedora-clang) and
+under 'Additional issues' (M1mac).
 
-This resubmission fixes the invalid URL reported by the incoming checks:
-the "Rust API docs" link in README.md now points to
-https://castlaboratory.github.io/tsorder/api/tsorder_core/ (the previous
-https://castlaboratory.github.io/tsorder/api/ had no index page and
-returned 404).
-
-The previous resubmission addressed the two points raised in the manual
-inspection:
-
-* every acronym in the Description field is now spelled out on first use
-  (AIC, AICc, BIC, HQ, FPE, CAT, MDL, PACF, ACF, SVC, ARMA);
-* the only \dontrun{} example (TSORDER(), the fabletools model
-  definition) is now unwrapped: it runs in well under a second and is
-  guarded by requireNamespace() on the suggested packages it needs
-  (fabletools, tsibble, distributional). No example remains wrapped in
-  \dontrun{} or \donttest{}.
+Both had the same cause: after building the static library, src/Makevars
+ran a development helper (`cargo run --bin document`) that regenerates
+R/extendr-wrappers.R. The helper links against libR, so it failed where
+libR is not on the default library path ("cannot find -lR" on Fedora,
+"Library not loaded: libR.dylib" on macOS). It also wrote into the package
+sources during installation. R/extendr-wrappers.R ships pre-generated, so
+the step is not needed to install: it now runs only in development builds
+(NOT_CRAN set) and a plain installation builds the static library and
+nothing else.
 
 ## R CMD check results
 
-0 errors | 0 warnings | 0 notes (local, --as-cran)
+0 errors | 0 warnings | 1 note (local, R CMD check --as-cran on the built
+tarball, with NOT_CRAN unset):
 
-The incoming checks are expected to add two NOTEs:
+* "Days since last update: 0" - this update follows the acceptance of
+  0.1.0 immediately because it fixes the installation failures above, as
+  requested by the CRAN team (deadline 2027-01-11).
 
-* new submission;
-* "Possibly misspelled words in DESCRIPTION": AICc, FPE, MDL, PACF and SVC
-  are acronyms spelled out on first use; AOS is part of a DOI; Hannan,
-  Jirak, Parzen and Rissanen are surnames of the authors of the implemented
-  methods; Hankel names the Hankel matrix.
+The install log of that check confirms the helper is no longer built or
+run.
 
 ## Test environments
 
