@@ -1,6 +1,13 @@
-This is a patch release (0.1.0 -> 0.1.1) fixing the installation failures
-reported on the CRAN check page (r-devel-linux-x86_64-fedora-clang) and
-under 'Additional issues' (M1mac).
+This is a patch release (0.1.0 -> 0.1.1) in response to Prof. Ripley's
+e-mail of 2026-12-14, which asked us to correct the problems shown on
+https://cran.r-project.org/web/checks/check_results_tsorder.html,
+including the 'Additional issues', before 2027-01-11.
+
+We are aware that this update comes on the same day 0.1.0 was accepted.
+We are resubmitting this quickly because 0.1.0 cannot be installed at all
+on two of the check machines (r-devel-linux-x86_64-fedora-clang and the
+M1mac additional checks), and the fix is small and confined to the build
+scripts: no R or Rust code of the package changed.
 
 Both had the same cause: after building the static library, src/Makevars
 ran a development helper (`cargo run --bin document`) that regenerates
